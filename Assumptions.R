@@ -34,8 +34,9 @@ data = read_csv("Detection Results.csv")
     mean(mod$residuals)
     
   #RESEARCH QUESTION 2
-    data2 = data %>% filter(Generator == c("ChatGPT", "Claude", "DeepSeek", "Copilot"))
+    data2 = data %>% filter(Generator != c("Student"))
     mod2 = aov(PercentAI ~ Detector*Generator, data = data2)
+    summary(mod2) # to do a quick check if the AI models specifically are statistically different
     
     #NORMALITY
       #QQ Plot
@@ -62,7 +63,7 @@ data = read_csv("Detection Results.csv")
     #MEAN 0
       mean(mod2$residuals)
       
-  #RESEARCH QUESTION 2
+  #RESEARCH QUESTION 3
     data2 = data %>% filter(Generator == c("ChatGPT", "Claude", "DeepSeek", "Copilot"))
     mod2 = aov(PercentAI ~ Detector*Generator, data = data2)
     
