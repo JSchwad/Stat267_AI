@@ -157,8 +157,4 @@ data = read_csv("Detection Results.csv")
       
   #MEAN 0
     mean(mod4$residuals)
-    
-# Overall
-    mainMod = aov(PercentAI ~ Prompt*Generator*Detector, data = data)
-    summary(mainMod)
      
